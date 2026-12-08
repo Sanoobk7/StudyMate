@@ -8,20 +8,23 @@ StudyMate is a simple Android app for students aged 13–19 who struggle to keep
 
 | Feature | What it does |
 |---|---|
-| **Deadline list** | Add homework, assignments and exams with a subject and a deadline. Open tasks are sorted by the nearest deadline; tasks due within 24 hours are shown in red. Tick a task to complete it, long-press to delete it. |
-| **Reminders** | Choose to be reminded 1 hour, 1 day or 2 days before the deadline. A notification appears even if the app is closed. |
-| **Focus timer (Pomodoro)** | 25 minutes of focused study followed by a 5-minute break, with a progress ring and a count of today’s sessions. |
-| **Weekly progress** | Bar charts of tasks completed and focus minutes for the last 7 days, plus a short summary of the week. |
+| **Smart deadline list** | Tasks are grouped into *Overdue*, *Today*, *Tomorrow*, *Later* and *Completed*, each with a colour per subject. Filter chips show All / Today / Upcoming / Done. Tap a task to tick it off, long-press to delete. |
+| **Today at a glance** | A greeting for the time of day and a summary card with a progress ring: tasks done today, deadlines in the next 24 hours and minutes focused. |
+| **Fast task entry** | One-tap subject chips, quick deadlines (Today, Tomorrow, In 3 days, Next week or any date) and a reminder of 1 hour, 1 day or 2 days before. The app tells you exactly when it will remind you. |
+| **Reminders** | A notification appears before the deadline, even when the app is closed. |
+| **Focus timer (Pomodoro)** | 25 minutes of focus and a 5-minute break, with an animated ring, pause / reset / skip controls, session dots for a 4-session cycle and a gentle vibration at the end. |
+| **Weekly progress** | Tasks done, focus time and a day streak, two 7-day bar charts and a short personal insight. |
+| **Light and dark mode** | Follows the phone setting and draws edge-to-edge on Android 15/16. |
 
 All data is stored on the phone in a local SQLite database – no account and no internet connection are needed.
 
 ## Screenshots
 
-_Add screenshots to `docs/screenshots/` and they will show here._
-
 | Home | New task | Focus timer | Weekly progress |
 |---|---|---|---|
 | ![](docs/screenshots/home.png) | ![](docs/screenshots/add_task.png) | ![](docs/screenshots/focus.png) | ![](docs/screenshots/progress.png) |
+
+_Tested on a Samsung Galaxy A07 (Android 16)._
 
 ## Technology
 
@@ -29,7 +32,7 @@ _Add screenshots to `docs/screenshots/` and they will show here._
 - **Android:** minimum Android 8.0 (API 26), target Android 15 (API 35)
 - **Storage:** SQLite (`SQLiteOpenHelper`)
 - **Reminders:** `AlarmManager` + `BroadcastReceiver` + notification channel
-- **Charts and timer ring:** custom `View` classes drawn on a `Canvas`
+- **UI:** custom `View` classes drawn on a `Canvas` (charts, progress rings), vector icons, light/dark colour resources and edge-to-edge window insets
 
 ## Project structure
 
@@ -45,7 +48,9 @@ app/src/main/
 │   ├── Task.java               – task model and deadline text
 │   ├── Reminders.java          – schedules / cancels reminder alarms
 │   ├── ReminderReceiver.java   – shows the reminder notification
-│   ├── RingView.java           – circular progress ring
+│   ├── RingView.java           – animated circular progress ring
+│   ├── Ui.java                 – edge-to-edge insets, chips, subject colours
+│   ├── Nav.java                – bottom navigation
 │   └── WeekChartView.java      – 7-day bar chart
 └── res/                        – layouts, colours, styles, launcher icon
 ```

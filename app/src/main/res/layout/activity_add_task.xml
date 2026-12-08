@@ -1,120 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout style="@style/Header">
-        <TextView style="@style/HeaderTitle" android:text="New task" />
-        <TextView style="@style/HeaderSub" android:text="Add a deadline and StudyMate will remind you" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingTop="12dp" android:paddingEnd="16dp">
+        <ImageButton android:id="@+id/btnClose" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/circle_btn" android:contentDescription="Close" android:src="@drawable/ic_close" />
+        <TextView style="@style/H2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:text="@string/new_task" />
     </LinearLayout>
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <LinearLayout
-                style="@style/Card"
+            <EditText
+                android:id="@+id/inTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:background="@drawable/input_bg"
+                android:fontFamily="sans-serif-medium"
+                android:hint="@string/title_hint"
+                android:imeOptions="actionDone"
+                android:inputType="textCapSentences"
+                android:minHeight="60dp"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:textColor="@color/ink"
+                android:textSize="18sp" />
 
-                <EditText
-                    android:id="@+id/inTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/title_hint"
-                    android:inputType="textCapSentences"
-                    android:textSize="16sp" />
+            <TextView style="@style/Overline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="Subject" />
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:scrollbars="none">
+                <LinearLayout android:id="@+id/subjects" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+            </HorizontalScrollView>
 
-                <EditText
-                    android:id="@+id/inSubject"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:hint="@string/subject_hint"
-                    android:inputType="textCapWords"
-                    android:textSize="16sp" />
+            <TextView style="@style/Overline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="Due" />
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:scrollbars="none">
+                <LinearLayout android:id="@+id/dueChips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_calendar" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/dueDate" style="@style/Body" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:fontFamily="sans-serif-medium" android:background="?android:attr/selectableItemBackground" />
+                <TextView android:id="@+id/dueTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/pill" android:fontFamily="sans-serif-medium" android:paddingStart="12dp" android:paddingTop="6dp" android:paddingEnd="12dp" android:paddingBottom="6dp" android:textColor="@color/ink" android:textSize="15sp" />
             </LinearLayout>
 
-            <LinearLayout
-                style="@style/Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Deadline"
-                    android:textColor="@color/navy"
-                    android:textStyle="bold" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btnDate"
-                        style="@style/SecondaryButton"
-                        android:layout_width="0dp"
-                        android:layout_weight="3"
-                        android:layout_marginEnd="6dp"
-                        android:text="@string/pick_date" />
-
-                    <Button
-                        android:id="@+id/btnTime"
-                        style="@style/SecondaryButton"
-                        android:layout_width="0dp"
-                        android:layout_weight="2"
-                        android:layout_marginStart="6dp"
-                        android:text="@string/pick_time" />
-                </LinearLayout>
+            <TextView style="@style/Overline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="Remind me" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:background="@drawable/segment_bg" android:orientation="horizontal" android:padding="4dp">
+                <TextView android:id="@+id/seg1h" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:fontFamily="sans-serif-medium" android:text="1 hour before" android:textSize="13sp" />
+                <TextView android:id="@+id/seg1d" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:fontFamily="sans-serif-medium" android:text="1 day before" android:textSize="13sp" />
+                <TextView android:id="@+id/seg2d" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:fontFamily="sans-serif-medium" android:text="2 days before" android:textSize="13sp" />
             </LinearLayout>
-
-            <LinearLayout
-                style="@style/Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/remind_label"
-                    android:textColor="@color/navy"
-                    android:textStyle="bold" />
-
-                <RadioGroup
-                    android:id="@+id/remind"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:orientation="horizontal">
-
-                    <RadioButton android:id="@+id/r1h" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="1 hour" />
-                    <RadioButton android:id="@+id/r1d" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:checked="true" android:text="1 day" />
-                    <RadioButton android:id="@+id/r2d" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="2 days" />
-                </RadioGroup>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_bell" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/remindHint" style="@style/Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
 
-    <Button
-        android:id="@+id/btnSave"
-        style="@style/PrimaryButton"
-        android:layout_width="match_parent"
-        android:layout_margin="16dp"
-        android:text="@string/save" />
+    <Button android:id="@+id/btnSave" style="@style/PrimaryButton" android:layout_width="match_parent" android:layout_margin="20dp" android:text="@string/save" />
 </LinearLayout>

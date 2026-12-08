@@ -117,6 +117,47 @@ public class Db extends SQLiteOpenHelper {
         return out;
     }
 
+    private int count(String sql, long... args) {
+        String[] a = new String[args.length];
+        for (int i = 0; i < args.length; i++) a[i] = String.valueOf(args[i]);
+        try (Cursor c = getReadableDatabase().rawQuery(sql, a)) {
+            return c.moveToFirst() ? c.getInt(0) : 0;
+        }
+    }
+
+    /** Tasks completed today. */
+    public int doneToday() {
+        return count("SELECT COUNT(*) FROM tasks WHERE done=1 AND done_at>=?", startOfDay(0));
+    }
+
+    /** Open tasks that are due today or already overdue. */
+    public int openDueByToday() {
+        return count("SELECT COUNT(*) FROM tasks WHERE done=0 AND due<?", startOfDay(1));
+    }
+
+    /** Open tasks due within the next 24 hours. */
+    public int dueSoon() {
+        long now = System.currentTimeMillis();
+        return count("SELECT COUNT(*) FROM tasks WHERE done=0 AND due>=? AND due<?", now, now + 86_400_000L);
+    }
+
+    public int focusMinutesToday() {
+        return count("SELECT COALESCE(SUM(minutes),0) FROM sessions WHERE finished_at>=?", startOfDay(0));
+    }
+
+    /** Consecutive days (ending today, or yesterday if today is still empty) with at least one completed task or focus session. */
+    public int streak() {
+        int streak = 0;
+        for (int d = 0; d < 366; d++) {
+            long from = startOfDay(-d), to = startOfDay(-d + 1);
+            int active = count("SELECT (SELECT COUNT(*) FROM tasks WHERE done=1 AND done_at>=? AND done_at<?)"
+                    + " + (SELECT COUNT(*) FROM sessions WHERE finished_at>=? AND finished_at<?)", from, to, from, to);
+            if (active > 0) streak++;
+            else if (d > 0) break;
+        }
+        return streak;
+    }
+
     static long startOfDay(int offsetDays) {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, 0);

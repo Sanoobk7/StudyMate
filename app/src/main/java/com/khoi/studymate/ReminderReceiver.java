@@ -19,7 +19,8 @@ public class ReminderReceiver extends BroadcastReceiver {
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class),
                 PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(c, Reminders.CHANNEL)
-                .setSmallIcon(android.R.drawable.ic_popup_reminder)
+                .setSmallIcon(R.drawable.ic_bell)
+                .setColor(c.getColor(R.color.primary))
                 .setContentTitle("Deadline coming: " + t.title)
                 .setContentText(t.dueText(System.currentTimeMillis()) + (t.subject == null || t.subject.isEmpty() ? "" : " · " + t.subject))
                 .setContentIntent(open)

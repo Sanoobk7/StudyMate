@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Card"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical">
+    <ImageView android:id="@+id/statIcon" android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/statValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:textSize="26sp" />
+    <TextView android:id="@+id/statLabel" style="@style/Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

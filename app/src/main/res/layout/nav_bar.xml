@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/navBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/nav_bar_bg"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout android:id="@+id/navTasks" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:background="?android:attr/selectableItemBackgroundBorderless">
+        <FrameLayout android:id="@+id/navTasksPill" android:layout_width="60dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/navTasksIcon" android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@drawable/ic_tasks" android:contentDescription="@string/tab_tasks" />
+        </FrameLayout>
+        <TextView android:id="@+id/navTasksLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/tab_tasks" android:textSize="12sp" android:fontFamily="sans-serif-medium" android:textColor="@color/muted" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/navFocus" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:background="?android:attr/selectableItemBackgroundBorderless">
+        <FrameLayout android:id="@+id/navFocusPill" android:layout_width="60dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/navFocusIcon" android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@drawable/ic_timer" android:contentDescription="@string/tab_focus" />
+        </FrameLayout>
+        <TextView android:id="@+id/navFocusLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/tab_focus" android:textSize="12sp" android:fontFamily="sans-serif-medium" android:textColor="@color/muted" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/navProgress" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:background="?android:attr/selectableItemBackgroundBorderless">
+        <FrameLayout android:id="@+id/navProgressPill" android:layout_width="60dp" android:layout_height="32dp">
+            <ImageView android:id="@+id/navProgressIcon" android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@drawable/ic_chart" android:contentDescription="@string/tab_progress" />
+        </FrameLayout>
+        <TextView android:id="@+id/navProgressLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/tab_progress" android:textSize="12sp" android:fontFamily="sans-serif-medium" android:textColor="@color/muted" />
+    </LinearLayout>
+</LinearLayout>

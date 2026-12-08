@@ -1,79 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout style="@style/Header">
-        <TextView style="@style/HeaderTitle" android:text="Weekly progress" />
-        <TextView style="@style/HeaderSub" android:text="Last 7 days" />
-    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView style="@style/Overline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Last 7 days" />
+            <TextView style="@style/H1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Your progress" />
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    style="@style/Card"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView android:id="@+id/statTasks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/green" android:textSize="30sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="tasks completed" android:textColor="@color/muted" />
-                </LinearLayout>
-
-                <LinearLayout
-                    style="@style/Card"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView android:id="@+id/statFocus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/orange" android:textSize="30sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="focus minutes" android:textColor="@color/muted" />
-                </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal">
+                <include android:id="@+id/statTasks" layout="@layout/stat_card" />
+                <Space android:layout_width="10dp" android:layout_height="1dp" />
+                <include android:id="@+id/statFocus" layout="@layout/stat_card" />
+                <Space android:layout_width="10dp" android:layout_height="1dp" />
+                <include android:id="@+id/statStreak" layout="@layout/stat_card" />
             </LinearLayout>
 
-            <LinearLayout
-                style="@style/Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tasks completed per day" android:textColor="@color/navy" android:textStyle="bold" />
-                <com.khoi.studymate.WeekChartView android:id="@+id/chartTasks" android:layout_width="match_parent" android:layout_height="190dp" android:layout_marginTop="8dp" />
+            <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical">
+                <TextView style="@style/H2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tasks completed" android:textSize="16sp" />
+                <TextView android:id="@+id/tasksSub" style="@style/Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <com.khoi.studymate.WeekChartView android:id="@+id/chartTasks" android:layout_width="match_parent" android:layout_height="180dp" android:layout_marginTop="12dp" />
             </LinearLayout>
 
-            <LinearLayout
-                style="@style/Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Focus minutes per day" android:textColor="@color/navy" android:textStyle="bold" />
-                <com.khoi.studymate.WeekChartView android:id="@+id/chartFocus" android:layout_width="match_parent" android:layout_height="190dp" android:layout_marginTop="8dp" />
+            <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical">
+                <TextView style="@style/H2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Focus minutes" android:textSize="16sp" />
+                <TextView android:id="@+id/focusSub" style="@style/Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <com.khoi.studymate.WeekChartView android:id="@+id/chartFocus" android:layout_width="match_parent" android:layout_height="180dp" android:layout_marginTop="12dp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/insight"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textColor="@color/ink"
-                android:textSize="14sp" />
+            <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_bulb" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/insight" style="@style/Body" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:lineSpacingExtra="3dp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
+
+    <include layout="@layout/nav_bar" />
 </LinearLayout>

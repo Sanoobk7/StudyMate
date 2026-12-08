@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudyMate</string>
+    <string name="tagline">Plan it. Focus. Finish.</string>
+    <string name="add_task">+ New task</string>
+    <string name="focus">Focus timer</string>
+    <string name="progress">Weekly progress</string>
+    <string name="empty">No tasks yet. Tap “+ New task” to add your first deadline.</string>
+    <string name="title_hint">Task title (e.g. Maths homework p.42)</string>
+    <string name="subject_hint">Subject (e.g. Maths)</string>
+    <string name="pick_date">Pick deadline date</string>
+    <string name="pick_time">Pick time</string>
+    <string name="remind_label">Remind me before the deadline</string>
+    <string name="save">Save task</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="reset">Reset</string>
+    <string name="channel_name">Deadline reminders</string>
+</resources>
